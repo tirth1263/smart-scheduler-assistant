@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Bot,
   CalendarClock,
@@ -13,6 +12,8 @@ import {
 } from "lucide-react";
 
 const repoUrl = "https://github.com/tirth1263/smart-scheduler-assistant";
+const assetBase = process.env.GITHUB_PAGES === "true" ? "/smart-scheduler-assistant" : "";
+const heroImage = `${assetBase}/scheduler-hero.png`;
 
 const features = [
   {
@@ -64,12 +65,9 @@ export default function Home() {
         </nav>
 
         <div className="hero-visual" aria-hidden="true">
-          <Image
-            src="/scheduler-hero.png"
+          <img
+            src={heroImage}
             alt=""
-            fill
-            priority
-            sizes="100vw"
             className="hero-image"
           />
           <div className="hero-shade" />
